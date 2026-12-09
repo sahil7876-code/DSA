@@ -10,7 +10,7 @@ class queue:
         self.fro = self.rear = None
 
     def enqueue(self, new_node):
-        if self.rear:
+        if self.rear is not None:
             self.rear.next = new_node
             self.rear = new_node
         else:
