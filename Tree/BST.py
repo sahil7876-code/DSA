@@ -12,6 +12,7 @@ class BST:
         self.count = 0
         self.ncnt = 0
         self.lcnt = 0
+        self.rcnt = 0
 
     def insert(self, new_node):
         if self.root == None:
@@ -38,11 +39,11 @@ class BST:
         else:
             self.inorder(temp.left)
             print(temp.data, end= ' ')
+            self.inorder(temp.right)
             if temp.left is None and temp.right is None:
                 self.count += 1
             else:
                 self.ncnt += 1
-            self.inorder(temp.right)
 
     def postorder(self,temp):
         if temp==None:
@@ -78,26 +79,47 @@ class BST:
         while rot.left:
             rot = rot.left
             self.lcnt += 1
-        #print(self.lcnt)
+        print(self.lcnt)
 
-    
+    def count_rnode(self, temp):
+        rot = temp
+        self.rcnt = 0
+        while rot.right:
+            rot = rot.right
+            self.rcnt += 1
+        print(self.rcnt)
 
 b1 = BST()
 b1.insert(Node(100))
 b1.insert(Node(10))
 b1.insert(Node(15))
-b1.insert(Node(15))
+b1.insert(Node(16))
 b1.insert(Node(500))
 b1.insert(Node(50))
 b1.insert(Node(70))
 b1.insert(Node(2))
+b1.insert(Node(1))
+b1.insert(Node(654))
+b1.insert(Node(889))
+
 b1.inorder(b1.root)
+print()
+
 print(b1.count)
 print(b1.ncnt)
 print()
+
 b1.postorder(b1.root)
 print()
+
 b1.preorder(b1.root)
 print()
+
 b1.m(b1.root)
-print("lnode",b1.root)
+print()
+
+print("left Nodes")
+b1.count_lnode(b1.root)
+print()
+
+b1.count_rnode(b1.root)
